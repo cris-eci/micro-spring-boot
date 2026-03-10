@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MicroSpringBoot – Web Server</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>MicroSpringBoot</h1>
+        <p>Apache-like web server with IoC framework using Java Reflection &amp; Annotations</p>
+    </header>
+
+    <main>
+        <section>
+            <h2>REST Endpoints</h2>
+            <ul>
+                <li><a href="/App/">/App/</a> – Root greeting</li>
+                <li><a href="/App/pi">/App/pi</a> – Value of π</li>
+                <li><a href="/App/greeting">/App/greeting</a> – Greeting (default name: World)</li>
+                <li><a href="/App/greeting?name=Cristian">/App/greeting?name=Cristian</a> – Greeting with name</li>
+                <li><a href="/App/counter">/App/counter</a> – Request counter</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Interactive Greeting</h2>
+            <input type="text" id="nameInput" placeholder="Enter your name" />
+            <button onclick="sendGreeting()">Greet</button>
+            <pre id="result"></pre>
+        </section>
+
+        <section>
+            <h2>Architecture</h2>
+            <p>
+                This server uses <strong>Java Reflection</strong> to scan the classpath
+                for classes annotated with <code>@RestController</code>. Each method
+                annotated with <code>@GetMapping</code> is registered as an HTTP route.
+                Query-string parameters are injected via <code>@RequestParam</code>.
+                Static files (HTML, CSS, JS, PNG …) are served from
+                <code>/webroot/public</code> on the classpath.
+            </p>
+        </section>
+    </main>
+
+    <footer>
+        <p>AREP – Distributed Systems · MicroSpringBoot framework</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
