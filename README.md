@@ -212,7 +212,7 @@ All three annotations use `@Retention(RetentionPolicy.RUNTIME)` so they are acce
 ### 1. Clone and build
 
 ```bash
-git clone <YOUR_GITHUB_REPO_URL>
+git clone https://github.com/cris-eci/micro-spring-boot
 cd other-web-server
 mvn clean package
 ```
@@ -242,6 +242,7 @@ Server listening on http://localhost:8080
 ```
 
 Open **http://localhost:8080** in your browser.
+![Local run on browser](imgs/local-run.png)
 
 ### 3. Alternative run modes
 
@@ -397,20 +398,9 @@ Server listening on http://localhost:18181
 [INFO] BUILD SUCCESS
 ```
 
-### Screenshot — test results
+### test results
 
-> 📸 **[SCREENSHOT REQUIRED]**
-> Run `mvn test` and take a screenshot of the terminal showing:
-> - The full list of tests running (surefire output)
-> - `Tests run: 17, Failures: 0, Errors: 0, Skipped: 0`
-> - `BUILD SUCCESS`
->
-> Save as `imgs/test-results.png` and replace this block with:
-> ```markdown
-> ![Test Results](imgs/test-results.png)
-> ```
-
----
+![Test Results](imgs/test-results.png)
 
 ## AWS Deployment
 
@@ -548,58 +538,26 @@ Open the following URLs in your browser (replace `<EC2_PUBLIC_IP>` with the actu
 ## Running Evidence
 
 ### Local execution
-
-> 📸 **[SCREENSHOT REQUIRED]**
-> Run `java -jar target/other-web-server-1.0-SNAPSHOT.jar` locally and take a screenshot of the terminal showing the startup output.
-> Save as `imgs/local-startup.png` and replace this block with:
-> ```markdown
-> ![Local startup](imgs/local-startup.png)
-> ```
+![Local startup](imgs/local-startup.png)
 
 ### Browser — Home page (static HTML)
-
-> 📸 **[SCREENSHOT REQUIRED]**
-> Open `http://localhost:8080/` and take a screenshot of the browser showing the `index.html` page rendered with the styled layout.
-> Save as `imgs/browser-home.png` and replace this block with:
-> ```markdown
-> ![Home page](imgs/browser-home.png)
-> ```
+![Home page](imgs/local-run.png)
 
 ### Browser — `/App/greeting` (default parameter)
 
-> 📸 **[SCREENSHOT REQUIRED]**
-> Open `http://localhost:8080/App/greeting` and take a screenshot of the browser showing `Hola World!`.
-> Save as `imgs/browser-greeting-default.png` and replace this block with:
-> ```markdown
-> ![Greeting default](imgs/browser-greeting-default.png)
-> ```
+![Greeting default](imgs/browser-greeting-default.png)
 
 ### Browser — `/App/greeting?name=Cristian` (`@RequestParam`)
 
-> 📸 **[SCREENSHOT REQUIRED]**
-> Open `http://localhost:8080/App/greeting?name=Cristian` and take a screenshot showing `Hola Cristian!`.
-> Save as `imgs/browser-greeting-param.png` and replace this block with:
-> ```markdown
-> ![Greeting with param](imgs/browser-greeting-param.png)
-> ```
+![Greeting with param](imgs/browser-greeting-param.png)
 
 ### Browser — `/App/pi`
 
-> 📸 **[SCREENSHOT REQUIRED]**
-> Open `http://localhost:8080/App/pi` and take a screenshot showing the π value.
-> Save as `imgs/browser-pi.png` and replace this block with:
-> ```markdown
-> ![Pi endpoint](imgs/browser-pi.png)
-> ```
+![Pi endpoint](imgs/browser-pi.png)
 
 ### Browser — 404 for unknown route
 
-> 📸 **[SCREENSHOT REQUIRED]**
-> Open `http://localhost:8080/App/unknown` and take a screenshot of the browser showing a 404 response.
-> Save as `imgs/browser-404.png` and replace this block with:
-> ```markdown
-> ![404 response](imgs/browser-404.png)
-> ```
+![404 response](imgs/browser-404.png)
 
 ### AWS — Application running on EC2
 
