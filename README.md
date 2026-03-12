@@ -202,7 +202,7 @@ All three annotations use `@Retention(RetentionPolicy.RUNTIME)` so they are acce
 
 | Tool  | Minimum Version | Notes |
 |-------|----------------|-------|
-| Java  | 17             | Uses `switch` expressions, `var`, text blocks |
+| Java  | 21 (Corretto)  | Amazon Corretto 21 recommended; any OpenJDK 21+ works locally |
 | Maven | 3.8            | Surefire 3.x required for JUnit 5 |
 
 ---
@@ -439,38 +439,53 @@ graph LR
    - **Source:** 0.0.0.0/0
 7. Launch the instance.
 
-> 📸 **[SCREENSHOT REQUIRED]**
-> Take a screenshot of the **EC2 dashboard** showing your running instance with its public IP address.
-> Save as `imgs/aws-ec2-instance.png` and replace this block with:
-> ```markdown
-> ![EC2 Instance](imgs/aws-ec2-instance.png)
-> ```
+![EC2 Instance](imgs/aws-ec2-instance.png)
 
-#### 2. Install Java 17 on the instance
+#### 2. Install Amazon Corretto 21 on the instance
+
+> Amazon Corretto is a no-cost, multiplatform, production-ready distribution of the OpenJDK maintained by AWS.
+> The **headless** variant omits X11/ALSA GUI dependencies — ideal for server workloads.
 
 ```bash
 # Connect via SSH
 ssh -i "your-key.pem" ec2-user@<EC2_PUBLIC_IP>
+```
 
-# Amazon Linux 2023
-sudo yum install -y java-17-amazon-corretto-headless
+Once connected, choose one of the following options:
 
-# Ubuntu 22.04
-# sudo apt-get update && sudo apt-get install -y openjdk-17-jre-headless
+**Option 1 – Headless (recommended for servers)**
+```bash
+sudo yum install java-21-amazon-corretto-headless
+```
 
-# Verify
+**Option 2 – Headful (includes X11/ALSA)**
+```bash
+sudo yum install java-21-amazon-corretto
+```
+
+**Option 3 – Full JDK (includes compiler + tools)**
+```bash
+sudo yum install java-21-amazon-corretto-devel
+```
+
+**Verify the installation**
+```bash
 java -version
 ```
 
-> 📸 **[SCREENSHOT REQUIRED]**
-> Take a screenshot of the terminal showing:
-> - The SSH connection to the EC2 instance
-> - The output of `java -version` (should show `openjdk 17`)
->
-> Save as `imgs/aws-java-version.png` and replace this block with:
-> ```markdown
-> ![Java version on EC2](imgs/aws-java-version.png)
+Expected output:
+```
+openjdk version "21.0.10" 2026-01-20 LTS
+OpenJDK Runtime Environment Corretto-21.0.10.7.1 (build 21.0.10+7-LTS)
+OpenJDK 64-Bit Server VM Corretto-21.0.10.7.1 (build 21.0.10+7-LTS, mixed mode, sharing)
+```
+
+> If `java -version` does not show Corretto, set it as the default:
+> ```bash
+> sudo alternatives --config java
 > ```
+
+![Java version on EC2](imgs/aws-java-version.png)
 
 #### 3. Build the fat JAR locally
 
@@ -489,12 +504,7 @@ scp -i "your-key.pem" \
     ec2-user@<EC2_PUBLIC_IP>:~/other-web-server.jar
 ```
 
-> 📸 **[SCREENSHOT REQUIRED]**
-> Take a screenshot of the terminal showing the `scp` command completing successfully (file size transferred).
-> Save as `imgs/aws-scp-upload.png` and replace this block with:
-> ```markdown
-> ![SCP Upload](imgs/aws-scp-upload.png)
-> ```
+![SCP Upload](imgs/change-ip-and-upload-jar.png)
 
 #### 5. Run the server on EC2
 
@@ -515,12 +525,7 @@ Expected output:
 Server listening on http://localhost:8080
 ```
 
-> 📸 **[SCREENSHOT REQUIRED]**
-> Take a screenshot of the EC2 terminal showing the server startup output above — all controllers discovered and registered.
-> Save as `imgs/aws-server-startup.png` and replace this block with:
-> ```markdown
-> ![Server startup on EC2](imgs/aws-server-startup.png)
-> ```
+![Server startup on EC2](imgs/aws-server-startup.png)
 
 #### 6. Verify from a browser
 
@@ -559,26 +564,12 @@ Open the following URLs in your browser (replace `<EC2_PUBLIC_IP>` with the actu
 
 ![404 response](imgs/browser-404.png)
 
+---
 ### AWS — Application running on EC2
 
-> 📸 **[SCREENSHOT REQUIRED]**
-> Open `http://<EC2_PUBLIC_IP>:8080/App/greeting?name=Cristian` from your **local browser** (not the EC2 terminal) and take a screenshot showing the response — this proves the server is publicly accessible on AWS.
-> Save as `imgs/aws-browser-greeting.png` and replace this block with:
-> ```markdown
-> ![App on AWS](imgs/aws-browser-greeting.png)
-> ```
+![App on AWS](imgs/aws-browser-greeting.png)
 
-> 📸 **[SCREENSHOT REQUIRED]**
-> Take a screenshot of the EC2 terminal while the server is running and showing incoming request logs as you make requests from your browser, e.g.:
-> ```
-> [Request] GET /App/greeting?name=Cristian HTTP/1.1
-> [Request] GET /App/pi HTTP/1.1
-> [Request] GET / HTTP/1.1
-> ```
-> Save as `imgs/aws-request-logs.png` and replace this block with:
-> ```markdown
-> ![AWS request logs](imgs/aws-request-logs.png)
-> ```
+![AWS request logs](imgs/aws-request-logs.png)
 
 ---
 
